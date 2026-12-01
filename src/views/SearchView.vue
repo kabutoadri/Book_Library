@@ -28,11 +28,7 @@
                 </div>
 
                 <!-- Composant de chargement -->
-                <LoadingSpinner
-                    :loading="loading"
-                    message="Recherche en cours..."
-                    :delay="300"
-                />
+                <LoadingSpinner :loading="loading" message="Recherche en cours..." :delay="300" />
 
                 <!-- Composant de gestion des erreurs -->
                 <ErrorMessage :message="errorMessage" />
@@ -41,15 +37,15 @@
 
         </div>
 
-
         <!-- =================================
              ZONE DES RÉSULTATS
              ================================= -->
 
-        <div
-            v-if="books.length > 0"
-            class="results-section"
-        >
+        <div v-if="books.length > 0" class="results-section">
+
+            <!-- Colonne des filtres -->
+            <FilterPanel :authors="availableAuthors" :genres="availableGenres" :years="availableYears"
+                @apply="applyFilters" @reset="resetFilters" />
 
             <div class="container">
 
@@ -75,11 +71,7 @@
                 <!-- Grille des livres -->
                 <div class="books-grid">
 
-                    <BookCard
-                        v-for="book in paginatedBooks"
-                        :key="book.id"
-                        :book="book.volumeInfo"
-                    />
+                    <BookCard v-for="book in paginatedBooks" :key="book.id" :book="book.volumeInfo" />
 
                 </div>
 
@@ -88,37 +80,21 @@
                      PAGINATION
                      ================================= -->
 
-                <div
-                    v-if="totalPages > 1"
-                    class="pagination"
-                >
+                <div v-if="totalPages > 1" class="pagination">
 
                     <!-- Bouton page précédente -->
-                    <button
-                        type="button"
-                        @click="currentPage--"
-                        :disabled="currentPage === 1"
-                    >
+                    <button type="button" @click="currentPage--" :disabled="currentPage === 1">
                         Précédent
                     </button>
 
                     <!-- Numéros des pages -->
-                    <button
-                        v-for="page in visiblePages"
-                        :key="page"
-                        type="button"
-                        @click="currentPage = page"
-                        :class="{ active: currentPage === page }"
-                    >
+                    <button v-for="page in visiblePages" :key="page" type="button" @click="currentPage = page"
+                        :class="{ active: currentPage === page }">
                         {{ page }}
                     </button>
 
                     <!-- Bouton page suivante -->
-                    <button
-                        type="button"
-                        @click="currentPage++"
-                        :disabled="currentPage === totalPages"
-                    >
+                    <button type="button" @click="currentPage++" :disabled="currentPage === totalPages">
                         Suivant
                     </button>
 
@@ -149,6 +125,9 @@ import { searchBooks } from '../services/googleBooksApi.js';
 // Import de la fonction de tri
 import { sortBooks } from '../utils/bookSorting.js';
 
+// Import du composant de filtre
+import FilterPanel from '../components/FilterPanel.vue'
+
 
 // =================================
 // VARIABLES RÉACTIVES
@@ -172,6 +151,85 @@ const sortOrder = ref('relevance');
 // Nombre de livres affichés par page
 const booksPerPage = 10;
 
+// =================================
+// FILTRE DES RÉSULTATS
+// =================================
+
+// Filtres actuellement appliqués.
+const activeFilters = ref({
+    author: '',
+    genre: '',
+    year: ''
+})
+
+// Liste des auteurs présents dans les résultats.
+const availableAuthors = computed(() => [
+    ...new Set(
+        books.value.flatMap(book =>
+            book.volumeInfo?.authors || []
+        )
+    )
+].sort((a, b) => a.localeCompare(b)))
+
+// Liste des genres disponibles.
+const availableGenres = computed(() => [
+    ...new Set(
+        books.value.flatMap(book =>
+            book.volumeInfo?.categories || []
+        )
+    )
+].sort((a, b) => a.localeCompare(b)))
+
+// Liste des années de publication.
+const availableYears = computed(() => [
+    ...new Set(
+        books.value
+            .map(book =>
+                book.volumeInfo?.publishedDate?.split('-')[0]
+            )
+            .filter(Boolean)
+    )
+].sort((a, b) => Number(b) - Number(a)))
+
+// Livres correspondant aux filtres sélectionnés.
+const filteredBooks = computed(() => {
+    return books.value.filter(book => {
+        const info = book.volumeInfo || {}
+
+        const matchesAuthor =
+            !activeFilters.value.author ||
+            info.authors?.includes(activeFilters.value.author)
+
+        const matchesGenre =
+            !activeFilters.value.genre ||
+            info.categories?.includes(activeFilters.value.genre)
+
+        const matchesYear =
+            !activeFilters.value.year ||
+            info.publishedDate?.startsWith(activeFilters.value.year)
+
+        return matchesAuthor && matchesGenre && matchesYear
+    })
+})
+
+// Applique les choix envoyés par FilterPanel.
+function applyFilters(filters) {
+    activeFilters.value = { ...filters }
+
+    // Retourne à la première page après filtrage.
+    currentPage.value = 1
+}
+
+// Supprime les filtres.
+function resetFilters() {
+    activeFilters.value = {
+        author: '',
+        genre: '',
+        year: ''
+    }
+
+    currentPage.value = 1
+}
 
 // =================================
 // TRI DES RÉSULTATS
@@ -179,7 +237,7 @@ const booksPerPage = 10;
 
 // Liste des livres triés selon le critère sélectionné
 const sortedBooks = computed(() => {
-    return sortBooks(books.value, sortOrder.value);
+    return sortBooks(filteredBooks.value, sortOrder.value);
 });
 
 // Retour à la première page lors d'un changement de tri
