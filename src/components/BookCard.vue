@@ -29,12 +29,9 @@
         </article>
 </template>
 
-<script>
-   export default {
-    // Nom du composant
-    name: 'BookCard',
-    // Définition des données reçues du composant parent
-    props: {
+<script setup>
+// Définition des données reçues du composant parent
+   defineProps ({
         // Informations du livre récupérées depuis Google Books
         book: {
             type: Object,
@@ -45,6 +42,5 @@
             type: String,
             required: true
         }
-    },
-};
+});
 </script>
