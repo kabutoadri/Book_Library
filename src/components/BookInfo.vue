@@ -83,6 +83,7 @@
         </p>
 
         <button
+            v-if="props.book.description.length > 300"
             class="read-more-button"
             @click="isDescriptionExpanded = !isDescriptionExpanded"
         >
@@ -98,7 +99,7 @@
 
         <div v-if="props.book.categories?.length">
             <span
-                v-for="category in props.book.categories"
+                v-for="category in props.book.categories.slice(0, 5)"
                 :key="category"
                 class="category-tag"
             >
