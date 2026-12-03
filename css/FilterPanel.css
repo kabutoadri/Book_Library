@@ -1,0 +1,110 @@
+/* Conteneur principal */
+.filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 225px;
+    box-sizing: border-box;
+    padding: 20px;
+
+    background-color: #f4f5f3;
+    border-radius: 9px;
+}
+
+/* Titre */
+.filter-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #29312d;
+}
+
+/* Groupe label + sélection */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Libellés */
+.filter-group label {
+    font-size: 13px;
+    color: #68736d;
+}
+
+/* Menus déroulants */
+.filter-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+
+    background-color: white;
+    border: 1px solid #d8deda;
+    border-radius: 8px;
+
+    color: #29312d;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Focus clavier */
+.filter-group select:focus-visible {
+    outline: 2px solid #486b56;
+    outline-offset: 2px;
+}
+
+/* Bouton principal */
+.filter-apply {
+    width: 100%;
+    padding: 14px 8px;
+
+    background-color: #536b5e;
+    border: none;
+    border-radius: 7px;
+
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filter-apply:hover {
+    background-color: #40574a;
+}
+
+/* Bouton réinitialiser */
+.filter-reset {
+    align-self: flex-start;
+
+    padding: 0;
+    background: none;
+    border: none;
+
+    color: #486b56;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filter-reset:hover {
+    text-decoration: underline;
+}
+
+.search-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .search-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        width: 100%;
+    }
+}
