@@ -79,6 +79,7 @@
                         v-for="book in paginatedBooks"
                         :key="book.id"
                         :book="book.volumeInfo"
+                        :book-id="book.id"
                     />
 
                 </div>
