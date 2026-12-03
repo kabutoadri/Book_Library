@@ -118,15 +118,13 @@ import LoadingSpinner from '../components/LoadingSpinner.vue';
 import BookCard from '../components/BookCard.vue';
 import ErrorMessage from '../components/ErrorMessage.vue';
 import SortSelect from '../components/SortSelect.vue';
+import FilterPanel from '../components/FilterPanel.vue'
 
 // Import du service Google Books API
 import { searchBooks } from '../services/googleBooksApi.js';
 
 // Import de la fonction de tri
 import { sortBooks } from '../utils/bookSorting.js';
-
-// Import du composant de filtre
-import FilterPanel from '../components/FilterPanel.vue'
 
 
 // =================================

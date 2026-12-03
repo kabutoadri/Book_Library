@@ -1,4 +1,5 @@
 <template>
+    <!-- aside est une balise de contenu secondaire, lié au contenu principal -->
     <aside class="filter-panel">
         <h2 class="filter-title">
             Affiner la recherche
@@ -10,6 +11,7 @@
                 Auteur
             </label>
 
+            <!-- Selection par auteur récuperer du parent -->
             <select id="filter-author" v-model="filters.author">
                 <option value="">
                     Tous les auteurs
@@ -27,6 +29,7 @@
                 Genre
             </label>
 
+            <!-- Selection par genre récuperer du parent -->
             <select id="filter-genre" v-model="filters.genre">
                 <option value="">
                     Tous les genres
@@ -44,6 +47,7 @@
                 Année de publication
             </label>
 
+            <!-- Selection par année de publication récuperer du parent -->
             <select id="filter-year" v-model="filters.year">
                 <option value="">
                     Toutes les années
@@ -71,7 +75,7 @@
 import { reactive } from 'vue'
 import '../../css/FilterPanel.css'
 
-// Listes des valeurs disponibles dans les filtres.
+// Listes des valeurs disponibles dans les filtres. Sert à la communiquation entre le parent et l'enfant.
 defineProps({
     authors: {
         type: Array,
@@ -87,7 +91,7 @@ defineProps({
     }
 })
 
-// Événements envoyés à SearchView.
+// Événements envoyés à SearchView. De l'enfant vers le parent
 const emit = defineEmits(['apply', 'reset'])
 
 // Filtres sélectionnés par l'utilisateur.
