@@ -1,13 +1,13 @@
 <template>
     <section class="details-page container">
-        <!-- Message affiché pendant le chargement -->
-        <p v-if="loading">Chargement des informations du livre...</p>
-        <!-- Message affiché en cas d'erreur -->
-        <p v-else-if="errorMessage" role="alert">
+       <!-- Affichage du spinner pendant le chargement des données du livre -->
+         <LoadingSpinner :loading="loading" message="Chargement des informations du livre..." :delay="300" />
+       <!-- Affichage du message si une erreur survient lors du chargement -->
+        <p v-if="!loading && errorMessage" role="alert">
             {{ errorMessage }}
         </p>
-        <!-- Affichage des informations du livre -->
-        <BookInfo v-else-if="book" :book="book.volumeInfo" />
+        <!-- Affichage des informations du livre une fois les données chargées -->
+        <BookInfo v-if="!loading && !errorMessage && book" :book="book.volumeInfo" />
 
     </section>
 </template>
@@ -18,6 +18,7 @@ import { ref, watch } from 'vue';
 // Import des composants utilisés dans cette page
 import BookInfo from '../components/BookInfo.vue';
 import { getBookById } from '../services/googleBooksApi.js';
+import LoadingSpinner from '../components/LoadingSpinner.vue';
 
 // Récupération des informations du livre transmises par le composant parent BookDetailView.vue
 const props = defineProps({
