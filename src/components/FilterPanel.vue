@@ -73,7 +73,7 @@
 
 <script setup>
 import { reactive } from 'vue'
-import '../../css/FilterPanel.css'
+import '../../css/styles.css'
 
 // Listes des valeurs disponibles dans les filtres. Sert à la communiquation entre le parent et l'enfant.
 defineProps({

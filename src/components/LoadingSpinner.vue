@@ -13,7 +13,7 @@
 
 <script setup>
 import { ref, watch, onUnmounted } from 'vue'
-import '../../css/LoadingSpinner.css'
+import '../../css/styles.css'
 
 // Propriétés transmises par le composant parent.
 const props = defineProps({
