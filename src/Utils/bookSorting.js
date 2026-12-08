@@ -63,6 +63,29 @@ export function sortBooks(books, sortOrder) {
 
                 return validB - validA;
             });
+        
+        // Tri par date, du plus ancien au plus récent
+        case 'date-asc':
+            return sorted.sort((a, b) => {
+
+                const dateA = Date.parse(
+                    a.volumeInfo?.publishedDate || ''
+                );
+
+                const dateB = Date.parse(
+                    b.volumeInfo?.publishedDate || ''
+                );
+
+                const validA = Number.isNaN(dateA) ? null : dateA;
+                const validB = Number.isNaN(dateB) ? null : dateB;
+
+                // Les livres sans date sont placés à la fin
+                if (validA === null && validB === null) return 0;
+                if (validA === null) return 1;
+                if (validB === null) return -1;
+
+                return validA - validB;
+            });
 
         default:
             return sorted;

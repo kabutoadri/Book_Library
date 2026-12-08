@@ -1,6 +1,7 @@
 <template>
     <!-- aside est une balise de contenu secondaire, lié au contenu principal -->
     <aside class="filter-panel">
+
         <h2 class="filter-title">
             Affiner la recherche
         </h2>
@@ -17,6 +18,7 @@
                     Tous les auteurs
                 </option>
 
+                <!-- Construit les auteurs disponible avec la liste des auteurs -->
                 <option v-for="author in authors" :key="author" :value="author">
                     {{ author }}
                 </option>
@@ -35,6 +37,7 @@
                     Tous les genres
                 </option>
 
+                <!-- Construit les genres disponible avec la liste des genres -->
                 <option v-for="genre in genres" :key="genre" :value="genre">
                     {{ genre }}
                 </option>
@@ -53,6 +56,7 @@
                     Toutes les années
                 </option>
 
+                <!-- Construit les années de publication disponible avec la liste des années de publication -->
                 <option v-for="year in years" :key="year" :value="String(year)">
                     {{ year }}
                 </option>
@@ -73,7 +77,7 @@
 
 <script setup>
 import { reactive } from 'vue'
-import '../../css/FilterPanel.css'
+import '../../css/styles.css'
 
 // Listes des valeurs disponibles dans les filtres. Sert à la communiquation entre le parent et l'enfant.
 defineProps({
