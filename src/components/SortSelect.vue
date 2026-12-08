@@ -26,11 +26,14 @@
                 Date de publication (plus récent)
             </option>
 
+            <option value="date-asc">
+                Date de publication (plus ancien)
+            </option>
+
         </select>
 
     </div>
 </template>
-
 
 <script setup>
 
