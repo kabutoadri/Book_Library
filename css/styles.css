@@ -99,7 +99,7 @@ a {
 
 
 /* =================================
-   5. PAGES
+   5. PAGES DE RECHERCHE
    ================================= */
 .search-page {
   background: var(--surface);
@@ -237,7 +237,21 @@ a {
 }
 
 /* =================================
-   9. ERROR MESSAGE
+   9. ZONE DE RECHERCHE
+   ================================= */
+
+.search-section {
+  background-color: #f3f5f3;
+  padding: 25px 0;
+}
+
+.search-section-content {
+  display: flex;
+  align-items: center;
+}
+
+/* =================================
+   10. ERROR MESSAGE
    ================================= */
 
 /* Messages d'erreur */
@@ -269,7 +283,7 @@ a {
 
 
 /* =================================
-   10. BARRE D'OUTILS DES RÉSULTATS
+   11. BARRE D'OUTILS DES RÉSULTATS
    ================================= */
 
 .results-toolbar {
@@ -293,7 +307,7 @@ a {
 
 
 /* =================================
-   11. COMPOSANT DE TRI
+   12. COMPOSANT DE TRI
    ================================= */
 
 .sort-control {
@@ -329,7 +343,7 @@ a {
 }
 
 /* =================================
-   12. CARTES DE LIVRES
+   13. CARTES DE LIVRES
    ================================= */
 
 .book-card {
@@ -420,7 +434,7 @@ a {
 }
 
 /* =================================
-   13. GRILLE DES LIVRES
+   14. GRILLE DES LIVRES
    ================================= */
 
 .books-grid {
@@ -429,20 +443,6 @@ a {
   gap: 24px;
   margin-top: 40px;
   margin-bottom: 40px;
-}
-
-/* =================================
-   14. ZONE DE RECHERCHE
-   ================================= */
-
-.search-section {
-  background-color: #f3f5f3;
-  padding: 25px 0;
-}
-
-.search-section-content {
-  display: flex;
-  align-items: center;
 }
 
 /* =================================
