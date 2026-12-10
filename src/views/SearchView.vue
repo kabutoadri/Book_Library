@@ -44,8 +44,8 @@
         <div v-if="books.length > 0" class="results-section">
 
             <!-- Colonne des filtres -->
-            <FilterPanel :authors="availableAuthors" :genres="availableGenres" :years="availableYears"
-                @apply="applyFilters" @reset="resetFilters" />
+            <FilterPanel :key="resetToggleFilters" :authors="availableAuthors" :genres="availableGenres"
+                :years="availableYears" @apply="applyFilters" @reset="resetFilters" />
 
             <div class="container">
 
@@ -150,6 +150,9 @@ const sortOrder = ref('relevance');
 
 // Nombre de livres affichés par page
 const booksPerPage = 10;
+
+// Booleen pour le reset des filtres
+const resetToggleFilters = ref(false)
 
 // =================================
 // FILTRE DES RÉSULTATS
@@ -333,6 +336,16 @@ async function handleSearch(query) {
 
         // Retour au tri par pertinence
         sortOrder.value = 'relevance';
+
+        // inverse le boolen à chaque recherche pour reconstruire le visuel du composant filtre
+        resetToggleFilters.value = !resetToggleFilters.value;
+
+        // reset les filtres actif à chaque recherche
+        activeFilters.value = {
+            author: '',
+            genre: '',
+            year: ''
+        }
 
         // Affichage de la réponse complète
         console.log(
