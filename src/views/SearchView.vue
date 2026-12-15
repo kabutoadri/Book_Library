@@ -111,7 +111,7 @@
 
 <script setup>
 // Import des fonctions Vue
-import { ref, computed, watch,nextTick } from 'vue';
+import { ref, computed, watch, nextTick } from 'vue';
 
 // Import des composants
 import SearchBar from '../components/SearchBar.vue';
@@ -289,13 +289,13 @@ const visiblePages = computed(() => {
 });
 
 //Remonte automatiquement en haut lors d'un changmeent de page
-watch(currentPage, async ()=>{
+watch(currentPage, async () => {
     await nextTick();
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
     });
-    
+
 });
 
 // =================================
