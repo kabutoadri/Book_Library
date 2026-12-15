@@ -72,8 +72,8 @@ Book_Library/
 Le projet est organisé de manière modulaire afin de séparer les différentes responsabilités de l'application.
 
 - **index.html** : point d'entrée de l'application.
-- **css/** : contient la feuille de style principale `styles.css`, qui regroupe les styles de l'ensemble du projet.
-- **src/** : contient le code JavaScript de l'application Vue.js.
+- **css/** : contient la feuille de style principale `styles.css`, qui regroupe les styles visuels de l'ensemble du projet.
+- **src/** : contient le code de l'application Vue.js 3.
   - **main.js** : initialise l'application Vue.js.
   - **App.vue** : définit la structure générale de l'application.
   - **router/** : gère la navigation entre les différentes pages.
@@ -84,3 +84,23 @@ Le projet est organisé de manière modulaire afin de séparer les différentes 
   - **utils/** : contient les fonctions utilitaires, notamment la transformation des données reçues de l'API.
 
 Cette organisation permet de faciliter la maintenance, la réutilisation du code et l'évolution du projet.
+
+## Installation du projet
+
+Avant d'éxecuter le projet, il faut créer un fichier ".env" à partir de l'exemple ".env.example". Il faut également créer une clé API GoogleBooks, la renseigner dans le fichier .env et finalement installer les dépendances nécéssaire.
+
+Avant d'installer des dépendances assurez vous d'avoir installer node.js pour profiter de l'installateur **npm**. Une fois les prérequis validé, ouvrez le projet dans un IDE comme VsCode, puis ouvrer une instance du terminal et rentrez la commande suivante:
+
+```bash
+npm install
+```
+
+## Utilisation
+
+Pour démmarrer le projet taper la commande suivante dans le terminal de votre IDE:
+
+```bash
+npm run dev
+```
+
+Cette commande a pour effet d'éxécuter le projet sur un serveur local de developpement. Ensuite, vous pouvez taper l'url suivante pour afficher l'interface Web sur votre navigateur: **http://localhost:5173/**
