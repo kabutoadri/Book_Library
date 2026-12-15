@@ -209,6 +209,22 @@ a {
   border-color: var(--primary);
 }
 
+.search-bar select {
+    min-width: 115px;
+    height: 46px;
+    padding: 0 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
 /* Conteneur des deux boutons de recherche */
 .search-actions {
   display: flex;
@@ -218,28 +234,27 @@ a {
 }
 
 .search-bar button {
-  min-width: 150px;
-  min-height: 46px;
-  padding: 0 20px;
+    min-width: 130px;
+    height: 46px;
+    padding: 0 20px;
 
-  border: 1px solid var(--primary);
-  border-radius: 7px;
+    border: none;
+    border-radius: 7px;
 
-  background: var(--primary);
-  color: white;
+    background: var(--primary);
+    color: white;
 
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: bold;
+    font-size: 14px;
+    font-weight: bold;
 
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
 .search-bar button:hover {
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
+    background: var(--primary-dark);
 }
+
 
 /* Le bouton de recherche par auteur est secondaire */
 .search-actions button:nth-child(2) {
@@ -936,13 +951,14 @@ a {
 
   .search-bar input {
     width: 100%;
+    height: 46px;
   }
 
   .search-actions {
     flex-direction: column;
     width: 100%;
   }
-
+  .search-bar select,
   .search-bar button {
     width: 100%;
     min-width: 0;
