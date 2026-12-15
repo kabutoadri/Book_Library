@@ -24,7 +24,7 @@ export function sortBooks(books, sortOrder) {
                 const titleA = a.volumeInfo?.title || '';
                 const titleB = b.volumeInfo?.title || '';
 
-                return titleA.localeCompare(titleB, 'fr', {
+                return titleA.localeCompare(titleB, {
                     sensitivity: 'base'
                 });
             });
@@ -36,7 +36,7 @@ export function sortBooks(books, sortOrder) {
                 const titleA = a.volumeInfo?.title || '';
                 const titleB = b.volumeInfo?.title || '';
 
-                return titleB.localeCompare(titleA, 'fr', {
+                return titleB.localeCompare(titleA, {
                     sensitivity: 'base'
                 });
             });

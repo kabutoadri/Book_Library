@@ -302,12 +302,15 @@ watch(currentPage, async ()=>{
 // RECHERCHE GOOGLE BOOKS
 // =================================
 
+
 /**
  * Lance une recherche sur Google Books.
  *
- * @param {string} query - Texte recherché
+ * @param {Object} search - Informations de recherche
+ * @param {string} search.query - Texte recherché
+ * @param {string} search.searchType - Type de recherche
  */
-async function handleSearch(query) {
+async function handleSearch({ query, searchType }) {
 
     // Réinitialisation du message précédent
     errorMessage.value = '';
@@ -315,12 +318,15 @@ async function handleSearch(query) {
     // Vérification du champ de recherche
     if (!query) {
         errorMessage.value =
-            'Veuillez saisir le nom du livre recherché';
+            'Veuillez saisir un titre de livre ou un nom d\'auteur';
 
         return;
     }
 
-    console.log('Recherche envoyée :', query);
+    console.log(
+        `Recherche par ${searchType} :`,
+        query
+    );
 
     // Activation du chargement
     loading.value = true;
@@ -328,7 +334,7 @@ async function handleSearch(query) {
     try {
 
         // Appel de Google Books API
-        const data = await searchBooks(query);
+        const data = await searchBooks(query, searchType);
 
         // Stockage des livres retournés
         books.value = data.items || [];
@@ -339,21 +345,20 @@ async function handleSearch(query) {
                 'Aucun livre trouvé pour cette recherche';
         }
 
-        // Retour à la première page après chaque recherche
+        // Retour à la première page
         currentPage.value = 1;
 
         // Retour au tri par pertinence
         sortOrder.value = 'relevance';
 
-        // inverse le boolen à chaque recherche pour reconstruire le visuel du composant filtre
+        // Réinitialisation des filtres
         resetToggleFilters.value = !resetToggleFilters.value;
 
-        // reset les filtres actif à chaque recherche
         activeFilters.value = {
             author: '',
             genre: '',
             year: ''
-        }
+        };
 
         // Affichage de la réponse complète
         console.log(
@@ -372,6 +377,18 @@ async function handleSearch(query) {
         );
 
     } catch (error) {
+
+        // Suppression des anciens résultats après un échec
+        books.value = [];
+        currentPage.value = 1;
+
+        activeFilters.value = {
+            author: '',
+            genre: '',
+            year: ''
+        };
+
+        resetToggleFilters.value = !resetToggleFilters.value;
 
         // Détection d'un délai dépassé
         if (
@@ -393,13 +410,6 @@ async function handleSearch(query) {
             error.code === 'ERR_NETWORK' ||
             error.request
         ) {
-
-            // Réinitialisation des résultats précédents
-            books.value = [];
-
-            // Retour à la première page
-            currentPage.value = 1;
-
             errorMessage.value =
                 'Vérifiez votre connexion internet';
         }
@@ -410,14 +420,14 @@ async function handleSearch(query) {
                 'Service de recherche indisponible';
         }
 
-        // Informations techniques pour le développeur
         console.error('Détail de l’erreur :', error);
 
     } finally {
 
-        // Arrêt du chargement dans tous les cas
+        // Arrêt du chargement
         loading.value = false;
 
     }
 }
+
 </script>

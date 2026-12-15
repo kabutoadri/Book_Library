@@ -1,15 +1,31 @@
 <template>
-    <form class="search-bar" @submit.prevent="submitSearch">
+    <form class="search-bar" @submit.prevent="submitSearch('book')">
 
-        <input type="search" v-model="query" placeholder="Rechercher un livre, un auteur ou un ISBN..."
-            aria-label="Rechercher un livre, un auteur ou un ISBN">
+        <input
+            type="search"
+            v-model="query"
+            placeholder="Saisir un titre de livre ou un nom d'auteur..."
+            aria-label="Saisir un titre de livre ou un nom d'auteur"
+        >
 
-        <button type="submit">
-            Rechercher
-        </button>
+        <div class="search-actions">
+
+            <button type="submit">
+                Rechercher un livre
+            </button>
+
+            <button
+                type="button"
+                @click="submitSearch('author')"
+            >
+                Rechercher un auteur
+            </button>
+
+        </div>
 
     </form>
 </template>
+
 
 <script setup>
 import { ref } from 'vue';
@@ -18,9 +34,16 @@ const emit = defineEmits(['search']);
 
 const query = ref('');
 
-function submitSearch() {
+/**
+ * Transmet la recherche au composant parent.
+ *
+ * @param {string} searchType - Type de recherche
+ */
+function submitSearch(searchType) {
 
-    // Transmission du texte au composant parent
-    emit('search', query.value.trim());
+    emit('search', {
+        query: query.value.trim(),
+        searchType: searchType
+    });
 }
 </script>

@@ -1,3 +1,4 @@
+
 import axios from 'axios';
 
 const API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
@@ -8,16 +9,17 @@ const MAX_RESULTS = 40;
 // Configuration Axios
 const api = axios.create({
     baseURL: 'https://www.googleapis.com/books/v1',
-    timeout: 10000, // 10 secondes
+    timeout: 10000
 });
 
 /**
  * Recherche jusqu'à 40 livres sur Google Books.
  *
  * @param {string} query - Texte recherché
+ * @param {string} searchType - Type de recherche (book ou author)
  * @returns {Promise<Object>} Réponse contenant les livres
  */
-export async function searchBooks(query) {
+export async function searchBooks(query, searchType = 'book') {
 
     const searchQuery = query.trim();
 
@@ -28,6 +30,11 @@ export async function searchBooks(query) {
     if (!API_KEY) {
         throw new Error('La clé Google Books API est manquante.');
     }
+
+    // Définition du champ dans lequel effectuer la recherche
+    const apiQuery = searchType === 'author'
+        ? `inauthor:"${searchQuery.replace(/"/g, '')}"`
+        : `intitle:"${searchQuery.replace(/"/g, '')}"`;
 
     try {
 
@@ -40,7 +47,7 @@ export async function searchBooks(query) {
 
             const response = await api.get('/volumes', {
                 params: {
-                    q: searchQuery,
+                    q: apiQuery,
                     key: API_KEY,
                     printType: 'books',
                     maxResults: RESULTS_PER_REQUEST,
@@ -62,10 +69,10 @@ export async function searchBooks(query) {
 
             allBooks.push(...books);
 
-            // Mise à jour de l'index pour la prochaine requête
+            // Mise à jour de l'index
             startIndex += books.length;
 
-            // Arrêt lorsque tous les résultats disponibles ont été récupérés
+            // Arrêt lorsque tous les résultats sont récupérés
             if (startIndex >= totalItems) {
                 break;
             }
@@ -76,6 +83,7 @@ export async function searchBooks(query) {
             totalItems: totalItems,
             items: allBooks.slice(0, MAX_RESULTS)
         };
+
     } catch (error) {
 
         console.error(
@@ -96,36 +104,31 @@ export async function searchBooks(query) {
  */
 export async function getBookById(workId) {
 
-    // Vérification : on s'assure que l'identifiant du livre existe
     if (!workId) {
         throw new Error("L'identifiant du livre est manquant.");
     }
 
-    // Vérification : on s'assure que la clé API est disponible
     if (!API_KEY) {
         throw new Error('La clé Google Books API est manquante.');
     }
 
     try {
 
-        // Envoi d'une requête GET à Google Books
-        // L'identifiant du livre est ajouté à l'URL
         const response = await api.get(`/volumes/${workId}`, {
-            // Transmission de la clé API en paramètre
             params: {
                 key: API_KEY
             }
         });
-         // Retourne les informations du livre reçues depuis Google Books
+
         return response.data;
 
     } catch (error) {
-         // Affiche une erreur dans la console pour faciliter le débogage
+
         console.error(
             'Erreur lors de la récupération du livre :',
             error.response?.data || error.message
         );
-        // Transmet l'erreur au composant qui a appelé cette fonction
+
         throw error;
     }
 }
