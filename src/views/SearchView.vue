@@ -148,7 +148,7 @@ const currentPage = ref(1);
 const sortOrder = ref('relevance');
 
 // Nombre de livres affichés par page
-const booksPerPage = 10;
+const booksPerPage = 12;
 
 // Booleen pour le reset des filtres
 const resetToggleFilters = ref(false)
