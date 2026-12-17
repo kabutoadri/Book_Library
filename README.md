@@ -1,7 +1,7 @@
 # Book_Library
 
 ## Introduction
-Interface Web faite en Vue.js 3 avec composition API. Le projet à été réalisé en groupe de trois comportant Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais. L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. De plus il est possible de filtrer les résultats par Auteur, Genre, Année de publication. Étant données que les filtres sont crées en récuperant les données de l'API, il se peut qu'il y ait des auteurs identique mais écrit différemment ce qui crée deux filtres différents. Par exemple: "J. K. Rowling" et "J.K. Rowling".
+Interface Web faite en Vue.js 3 avec composition API. Le projet à été réalisé en groupe de trois comportant Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais. L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. De plus il est possible de filtrer les résultats par Auteur, Genre, Année de publication. Étant données que les filtres sont crées en récuperant les données de l'API, il se peut qu'il y ait des auteurs identique mais écrit différemment ce qui crée deux filtres différents. Par exemple: "J. K. Rowling", "J.K. Rowling" et "Joanne K. Rowling".
 
 ## Architecture du projet
 ```text
