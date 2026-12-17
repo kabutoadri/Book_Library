@@ -1,7 +1,12 @@
 # Book_Library
 
 ## Introduction
-Interface Web faite en Vue.js 3 avec composition API. Le projet à été réalisé en groupe de trois comportant Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais. L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. De plus il est possible de filtrer les résultats par Auteur, Genre, Année de publication. Étant données que les filtres sont crées en récuperant les données de l'API, il se peut qu'il y ait des auteurs identique mais écrit différemment ce qui crée deux filtres différents. Par exemple: "J. K. Rowling", "J.K. Rowling" et "Joanne K. Rowling".
+Interface Web faite en Vue.js 3 avec composition API. 
+
+Le projet à été réalisé en groupe de trois comportant: Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais. 
+
+L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. 
+De plus, il est possible de filtrer les résultats par Auteur, Genre, Année de publication. 
 
 ## Architecture du projet
 ```text
@@ -104,3 +109,15 @@ npm run dev
 ```
 
 Cette commande a pour effet d'éxécuter le projet sur un serveur local de developpement. Ensuite, vous pouvez taper l'url suivante pour afficher l'interface Web sur votre navigateur: **http://localhost:5173/**
+
+
+## Limites de l'API Google Books
+**1. Informations parfois incohérentes**
+
+L'API Google Books peut parfois fournir des informations incorrectes ou incomplètes pour certains livres. Par exemple, lors d'une recherche par auteur, *The Secret of Secrets* de Dan Brown apparaît avec un titre provisoire (« Untitled TW 323645 ») et un auteur incorrect (« Transworld Publishers Limited »). Pourtant, lorsqu'on ouvre sa fiche détaillée, le titre et l'auteur sont correctement affichés.
+Ce problème semble être isolé et provient des données fournies par l’API, et non du fonctionnement de l'application. Le choix a été de conserver le fonctionnement actuel plutôt que d'ajouter un traitement spécifique pour un seul résultat.
+
+
+**2. Différentes écritures pour un même auteur**
+
+Les filtres de l'application étant générés à partir des données retournées par l'API, il est possible qu'un même auteur apparaisse sous plusieurs formes d'écriture. Par exemple: "J. K. Rowling", "J.K. Rowling" et "Joanne K. Rowling". L'application va considérer ces différentes écritures comme des valeurs distinctes, elles peuvent donc apparaitre comme plusieurs filtres, même si elles désignent le même auteur.
