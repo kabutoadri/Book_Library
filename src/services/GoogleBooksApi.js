@@ -20,7 +20,7 @@ const api = axios.create({
  * @returns {Promise<Object>} Réponse contenant les livres
  */
 export async function searchBooks(query, searchType = 'book') {
-
+      console.log('SERVICE GOOGLE BOOKS : DEBUT DE LA FONCTION');
     const searchQuery = query.trim();
 
     if (!searchQuery) {
@@ -61,6 +61,7 @@ export async function searchBooks(query, searchType = 'book') {
             totalItems = data.totalItems || 0;
 
             const books = data.items || [];
+           
 
             // Arrêt si aucun résultat supplémentaire
             if (books.length === 0) {
@@ -68,7 +69,7 @@ export async function searchBooks(query, searchType = 'book') {
             }
 
             allBooks.push(...books);
-
+           
             // Mise à jour de l'index
             startIndex += books.length;
 
@@ -103,6 +104,7 @@ export async function searchBooks(query, searchType = 'book') {
  * @returns {Promise<Object>} Informations du livre
  */
 export async function getBookById(workId) {
+    
 
     if (!workId) {
         throw new Error("L'identifiant du livre est manquant.");
@@ -119,7 +121,7 @@ export async function getBookById(workId) {
                 key: API_KEY
             }
         });
-
+        
         return response.data;
 
     } catch (error) {

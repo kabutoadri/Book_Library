@@ -122,11 +122,10 @@ import SortSelect from '../components/SortSelect.vue';
 import FilterPanel from '../components/FilterPanel.vue'
 
 // Import du service Google Books API
-import { searchBooks } from '../services/googleBooksApi.js';
+import { searchBooks } from '../services/GoogleBooksApi.js';
 
 // Import de la fonction de tri
 import { sortBooks } from '../utils/bookSorting.js';
-
 
 // =================================
 // VARIABLES RÉACTIVES
@@ -338,6 +337,7 @@ async function handleSearch({ query, searchType }) {
 
         // Stockage des livres retournés
         books.value = data.items || [];
+        console.log('Résultats de la recherche :', books.value);
 
         // Vérification si aucun livre n'a été trouvé
         if (books.value.length === 0) {

@@ -37,9 +37,11 @@ const loading = ref(false);
 const errorMessage = ref('');
 
 
+
 // Fonction qui récupère les informations du livre
 async function loadBook() {
 
+    
     // Active l'indicateur de chargement
     loading.value = true;
 
@@ -49,7 +51,7 @@ async function loadBook() {
     try {
         // Récupération des informations depuis Google Books
         const response = await getBookById(props.workId);
-
+      
         // Stockage des informations du livre
         book.value = response;
 
