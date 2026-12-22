@@ -8,6 +8,16 @@ Le projet à été réalisé en groupe de trois comportant: Nadia Abdi Mohamoud,
 L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. 
 De plus, il est possible de filtrer les résultats par Auteur, Genre, Année de publication. 
 
+## Technologies utilisées
+
+- **Vue.js 3** : framework JavaScript utilisé pour développer l'interface.
+- **JavaScript** : langage utilisé pour la logique de l'application.
+- **HTML5 et CSS3** : structure et mise en forme de l'interface.
+- **Axios** : gestion des requêtes HTTP vers l'API.
+- **Google Books API** : récupération des informations sur les livres.
+
+
+
 ## Architecture du projet
 ```text
 
@@ -83,7 +93,41 @@ Le projet est organisé de manière modulaire afin de séparer les différentes 
   - **utils/** : contient les fonctions utilitaires, notamment la transformation des données reçues de l'API.
 
 Cette organisation permet de faciliter la maintenance, la réutilisation du code et l'évolution du projet.
+## Fonctionnalités
 
+- **Rechercher des livres par titre ou par auteur** grâce à l’API Google Books.
+
+  Page de recherche :
+
+  ![Page de recherche vide](imgs/SearchPageEmpty.png)
+
+  Affichage des résultats :
+
+  ![Résultats de recherche](imgs/SearchResults.png)
+
+- **Consulter la fiche détaillée d’un livre.**
+
+  Fiche détaillée :
+
+  ![Fiche détaillée d'un livre](imgs/BookCard.png)
+
+- **Trier les résultats** par pertinence, par titre ou par date de publication.
+
+  Options de tri :
+
+  ![Options de tri](imgs/Tri.png)
+
+- **Filtrer les résultats** par auteur, par genre ou par année de publication.
+
+  Filtres disponibles :
+
+  ![Filtres](imgs/Filters.png)
+
+- **Parcourir les résultats de recherche sur plusieurs pages** grâce à la pagination.
+
+  Pagination des résultats :
+
+  ![Pagination](imgs/Pagination.png)
 ## Installation du projet
 
 Avant d'éxecuter le projet, il faut créer un fichier `.env` à partir de l'exemple `.env.example`. Il faut également créer une clé API GoogleBooks, la renseigner dans le fichier .env et finalement installer les dépendances nécéssaire.
