@@ -1,12 +1,12 @@
 # Book_Library
 
 ## Introduction
-Interface Web faite en Vue.js 3 avec composition API. 
+Book Library est une application web développée avec Vue.js 3. Nous avons choisi la méthodologie composition API car c'est une organisation par fonctionnalité et privilégie la réutilisabilité de fonctionnalités.
 
-Le projet à été réalisé en groupe de trois comportant: Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais. 
+L'application permet d’explorer le catalogue de Google Books et de découvrir des livres à partir des informations fournies par son API. Nous avons implémenté un trie par pertinence, Titre et Date de publication et la possibilité de filtrer les résultats par Auteur, Genre, Année de publication, afin d'ajouter un confort à l'utilisateur.
+De plus, une page de détail est accessible pour le livre recherché.
 
-L'interface Web permet de rechercher des livres par mot-clé en utilisant l'API de Google Books. Une page de détail est accessible pour le livre recherché. Nous avons également implémenté un trie par pertinence, Titre et Date de publication. 
-De plus, il est possible de filtrer les résultats par Auteur, Genre, Année de publication. 
+Le projet à été réalisé en groupe de trois comportant: Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais.
 
 ## Technologies utilisées
 
