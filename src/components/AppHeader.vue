@@ -14,10 +14,6 @@
 
             <nav class="main-nav">
 
-                <!-- Texte informatif, non cliquable -->
-                <span class="nav-link">
-                    Recherche de livres
-                </span>
 
             </nav>
 
