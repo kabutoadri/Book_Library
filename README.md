@@ -18,7 +18,6 @@ Book_Library/
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── .gitattributes
@@ -52,10 +51,6 @@ Book_Library/
     ├── services/
     │   └── GoogleBooksApi.js
     │
-    ├── stores/
-    │   ├── searchStore.js
-    │   └── libraryStore.js
-    │
     ├── utils/
     │   ├── bookMapper.js
     │   └── bookSorting.js
@@ -85,14 +80,13 @@ Le projet est organisé de manière modulaire afin de séparer les différentes 
   - **views/** : contient les vues principales, notamment la recherche et les détails d'un livre.
   - **components/** : regroupe les composants réutilisables de l'interface.
   - **services/** : centralise les communications avec l'API Google Books.
-  - **stores/** : gère les données partagées entre les composants et les différentes vues.
   - **utils/** : contient les fonctions utilitaires, notamment la transformation des données reçues de l'API.
 
 Cette organisation permet de faciliter la maintenance, la réutilisation du code et l'évolution du projet.
 
 ## Installation du projet
 
-Avant d'éxecuter le projet, il faut créer un fichier ".env" à partir de l'exemple ".env.example". Il faut également créer une clé API GoogleBooks, la renseigner dans le fichier .env et finalement installer les dépendances nécéssaire.
+Avant d'éxecuter le projet, il faut créer un fichier `.env` à partir de l'exemple `.env.example`. Il faut également créer une clé API GoogleBooks, la renseigner dans le fichier .env et finalement installer les dépendances nécéssaire.
 
 Avant d'installer des dépendances assurez vous d'avoir installer node.js pour profiter de l'installateur **npm**. Une fois les prérequis validé, ouvrez le projet dans un IDE comme VsCode, puis ouvrer une instance du terminal et rentrez la commande suivante:
 
