@@ -1,10 +1,9 @@
 # Book_Library
 
 ## Introduction
-Book Library est une application web développée avec Vue.js 3. Nous avons choisi la méthodologie composition API car c'est une organisation par fonctionnalité et privilégie la réutilisabilité de fonctionnalités.
+Book Library est une application web développée avec Vue.js 3. Nous avons choisi d'utiliser la Composition API de Vue.js, car elle permet d'organiser le code par fonctionnalité et favorise la réutilisation de la logique entre les composants.
 
-L'application permet d’explorer le catalogue de Google Books et de découvrir des livres à partir des informations fournies par son API. Nous avons implémenté un trie par pertinence, Titre et Date de publication et la possibilité de filtrer les résultats par Auteur, Genre, Année de publication, afin d'ajouter un confort à l'utilisateur.
-De plus, une page de détail est accessible pour le livre recherché.
+L'application permet d’explorer le catalogue de Google Books et de découvrir des livres à partir des informations fournies par son API. 
 
 Le projet à été réalisé en groupe de trois comportant: Nadia Abdi Mohamoud, Marc Schilter et Adriano Alves Morais.
 
@@ -93,41 +92,9 @@ Le projet est organisé de manière modulaire afin de séparer les différentes 
   - **utils/** : contient les fonctions utilitaires, notamment la transformation des données reçues de l'API.
 
 Cette organisation permet de faciliter la maintenance, la réutilisation du code et l'évolution du projet.
-## Fonctionnalités
 
-- **Rechercher des livres par titre ou par auteur** grâce à l’API Google Books.
 
-  Page de recherche :
 
-  ![Page de recherche vide](imgs/SearchPageEmpty.png)
-
-  Affichage des résultats :
-
-  ![Résultats de recherche](imgs/SearchResults.png)
-
-- **Consulter la fiche détaillée d’un livre.**
-
-  Fiche détaillée :
-
-  ![Fiche détaillée d'un livre](imgs/BookCard.png)
-
-- **Trier les résultats** par pertinence, par titre ou par date de publication.
-
-  Options de tri :
-
-  ![Options de tri](imgs/Tri.png)
-
-- **Filtrer les résultats** par auteur, par genre ou par année de publication.
-
-  Filtres disponibles :
-
-  ![Filtres](imgs/Filters.png)
-
-- **Parcourir les résultats de recherche sur plusieurs pages** grâce à la pagination.
-
-  Pagination des résultats :
-
-  ![Pagination](imgs/Pagination.png)
 ## Installation du projet
 
 Avant d'éxecuter le projet, il faut créer un fichier `.env` à partir de l'exemple `.env.example`. Il faut également créer une clé API GoogleBooks, la renseigner dans le fichier .env et finalement installer les dépendances nécéssaire.
@@ -148,7 +115,44 @@ npm run dev
 
 Cette commande a pour effet d'éxécuter le projet sur un serveur local de developpement. Ensuite, vous pouvez taper l'url suivante pour afficher l'interface Web sur votre navigateur: **http://localhost:5173/**
 
+## Fonctionnalités
 
+L'application propose plusieurs fonctionnalités permettant de faciliter la recherche et la consultation de livres. Elle offre notamment des options de tri et de filtrage des résultats, ainsi qu'un accès à une page détaillée pour chaque livre.
+
+- **Rechercher des livres par titre ou par auteur** grâce à l’API Google Books.
+
+  Page de recherche :
+
+  ![Page de recherche vide](imgs/SearchPageEmpty.png)
+
+  Affichage des résultats :
+
+  ![Résultats de recherche](imgs/SearchResults.png)
+
+- **Consulter la fiche détaillée d’un livre.**
+
+  Fiche détaillée :
+
+  ![Fiche détaillée d'un livre](imgs/BookCard.png)
+  
+
+- **Trier les résultats** par pertinence, par titre ou par date de publication.
+
+  Options de tri :
+
+  ![Options de tri](imgs/Tri.png)
+
+- **Filtrer les résultats** par auteur, par genre ou par année de publication.
+
+  Filtres disponibles :
+
+  ![Filtres](imgs/Filters.png)
+
+- **Parcourir les résultats de recherche sur plusieurs pages** grâce à la pagination.
+
+  Pagination des résultats :
+
+  ![Pagination](imgs/Pagination.png)
 ## Limites de l'API Google Books
 **1. Informations parfois incohérentes**
 
